@@ -2,6 +2,7 @@ import { Header } from './components/header.js'
 import './App.css'
 import { useGetPostsQuery } from './api/baseApi.js'
 import {PostList} from './components/postlist.js'
+import { RegisterForm } from './components/registerForm'
 
 
 export default function App() {
@@ -9,9 +10,9 @@ export default function App() {
   return (
     <div className="page">
       <Header name="1chan" description="post whatever you are on today!" />
+      <RegisterForm />
       {isLoading && <p>loading</p>}
-      {data && isLoading ? <PostList posts = {data}/>:
-        <p>products not found</p>}
+      {!isLoading && data && data.length > 0 ? <PostList posts={data}/> : <p>posts not found</p>}
 
     </div>
   )
