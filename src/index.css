@@ -59,6 +59,15 @@ h1{
   margin-left:1vh;
 }
 
+.auth-form{
+  display:flex;
+  flex-direction:column;
+  gap:1vh;
+  width:12.5vw;
+  margin-bottom:3vh;
+  margin-left:1vh;
+}
+
 .input{
   width:13.5vw;
   height:5vh;
@@ -73,4 +82,19 @@ h1{
   width:10vw;
 }
 
+.submit-auth{
+  background-color:#007800;
+  color:#63f261;
+  height:3.75vh;
+  width:10vw;
+}
 
+.loggedIn{
+  color:#63f261;
+  width:15vw;
+  height:5.75vh;
+  margin-left:1vh;
+  margin-bottom:2vh;
+  background-color:#007800;
+  border-radius:1vh;
+}

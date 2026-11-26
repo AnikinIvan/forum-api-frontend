@@ -4,7 +4,8 @@ import type { AuthFormData } from '../types/authForm'
 
 export const baseApi = createApi({
     reducerPath: 'api',
-    baseQuery: fetchBaseQuery({baseUrl: 'http://localhost:3000'}),
+    baseQuery: fetchBaseQuery({baseUrl: 'http://localhost:3000', credentials: 'include'}),
+    tagTypes: ['Me'],
     endpoints: (builder) => ({
         getPosts: builder.query<Post[], void>({
             query: () => '/posts'
@@ -16,7 +17,19 @@ export const baseApi = createApi({
                 body
             })
         }),
+        auth: builder.mutation<void, AuthFormData>({
+            query: (body) => ({
+                url: '/user/login',
+                method: 'POST',
+                body
+            }),
+            invalidatesTags: ['Me'], 
+        }),
+        getMe: builder.query<{email:string}, void>({
+            query: () => '/user/me', 
+            providesTags: ['Me'],
+          }),
     })
 })
 
-export const {useGetPostsQuery, useRegisterMutation} = baseApi
+export const {useGetPostsQuery, useRegisterMutation, useAuthMutation, useGetMeQuery} = baseApi
